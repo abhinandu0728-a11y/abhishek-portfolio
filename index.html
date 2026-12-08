@@ -1,1 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Abhishek Varma Pericharla — Portfolio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:search" content="Personal portfolio for Abhishek Varma Pericharla, a full-stack engineer with AWS/DevOps and ML internship experience. Dark, techy single-page site with a rotating 3D wireframe hero animation, a career timeline, tagged skills list, and a short project list. Looks like a developer's resume site.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚀</text></svg>">
+<style>
+  :root{
+    --bg:#10131a; --bg2:#161a23; --line:#262c3a;
+    --ink:#e7e9ee; --ink-dim:#8b93a7;
+    --accent:#4fd1c5; --accent2:#e8a33d;
+    color-scheme: dark;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-padding-top:env(safe-area-inset-top,0px);}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:ui-sans-serif,-apple-system,"Segoe UI",Roboto,sans-serif;
+    line-height:1.55;
+    padding-top:env(safe-area-inset-top,0px);
+    padding-bottom:env(safe-area-inset-bottom,0px);
+  }
+  .wrap{max-width:860px; margin:0 auto; padding:0 24px;}
+  header{position:sticky; top:0; z-index:5; background:rgba(16,19,26,.85); backdrop-filter:blur(8px); border-bottom:1px solid var(--line);}
+  nav.wrap{display:flex; justify-content:space-between; align-items:center; height:60px; font-size:.9rem;}
+  nav a{color:var(--ink-dim); text-decoration:none; margin-left:18px;}
+  nav a:hover{color:var(--accent);}
+  .brand{font-weight:600; color:var(--ink); letter-spacing:.02em;}
 
+  .hero{display:grid; grid-template-columns:1.1fr .9fr; gap:32px; align-items:center; padding:64px 0 40px;}
+  #heroCanvas{width:100%; aspect-ratio:1/1; display:block;}
+  h1{font-size:clamp(2rem,5vw,3rem); margin:0 0 6px; letter-spacing:-.01em;}
+  .role{color:var(--accent); font-size:1.15rem; margin:0 0 18px; font-weight:600;}
+  .bio{color:var(--ink-dim); max-width:48ch; margin:0 0 22px;}
+  .loc{font-family:ui-monospace,Menlo,monospace; font-size:.82rem; color:var(--ink-dim); margin-bottom:22px;}
+  .btn{display:inline-block; border:1px solid var(--accent); color:var(--accent); padding:10px 20px; text-decoration:none; font-size:.92rem;}
+  .btn:hover{background:var(--accent); color:var(--bg);}
+
+  section{padding:46px 0; border-top:1px solid var(--line);}
+  h2{font-size:1.4rem; margin:0 0 22px;}
+
+  .tags{display:flex; flex-wrap:wrap; gap:10px;}
+  .tag{border:1px solid var(--line); color:var(--ink-dim); padding:6px 14px; font-size:.85rem; font-family:ui-monospace,Menlo,monospace;}
+
+  .tl{position:relative; padding-left:28px; border-left:2px solid var(--line);}
+  .tl-item{position:relative; padding-bottom:30px;}
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-item::before{content:""; position:absolute; left:-34px; top:4px; width:10px; height:10px; border-radius:50%; background:var(--accent);}
+  .tl-date{font-family:ui-monospace,Menlo,monospace; font-size:.78rem; color:var(--accent2);}
+  .tl-role{font-weight:600; margin:2px 0;}
+  .tl-org{color:var(--ink-dim); font-size:.92rem; margin:0 0 6px;}
+  .tl-desc{color:var(--ink-dim); font-size:.92rem; max-width:62ch;}
+
+  .proj{display:grid; grid-template-columns:1fr 2fr; gap:6px 20px; padding:18px 0; border-top:1px solid var(--line);}
+  .proj:first-of-type{border-top:none;}
+  .proj h3{margin:0; font-size:1.02rem;}
+  .proj p{margin:0; color:var(--ink-dim); font-size:.92rem;}
+  .proj .stack{font-family:ui-monospace,Menlo,monospace; font-size:.78rem; color:var(--accent); margin-top:6px;}
+
+  footer{padding:40px 0 60px; color:var(--ink-dim); font-size:.9rem;}
+  footer a{color:var(--accent); text-decoration:none;}
+
+  @media (max-width:720px){
+    .hero{grid-template-columns:1fr; padding-top:36px;}
+    #heroCanvas{max-width:260px; margin:0 auto;}
+    .proj{grid-template-columns:1fr;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    #heroCanvas{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<header><nav class="wrap">
+  <span class="brand">AVP</span>
+  <div>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav></header>
+
+<div class="wrap hero">
+  <div>
+    <h1>Abhishek Varma Pericharla</h1>
+    <p class="role">Full-Stack Developer</p>
+    <p class="bio">Full-stack engineer with hands-on experience across React/Node web apps, AWS &amp; DevOps tooling, and applied ML — currently a Recruitment Associate at MI Softech Inc, bridging technical hiring with a builder's background.</p>
+    <p class="loc">Memphis Metropolitan Area</p>
+    <a class="btn" href="https://www.linkedin.com/in/abhishek-varma-pericharla-303625309/" target="_blank" rel="noopener">View LinkedIn →</a>
+  </div>
+  <canvas id="heroCanvas"></canvas>
+</div>
+
+<section id="skills" class="wrap">
+  <h2>Skills</h2>
+  <div class="tags">
+    <span class="tag">React.js</span><span class="tag">Node.js</span><span class="tag">Express.js</span>
+    <span class="tag">MongoDB</span><span class="tag">JavaScript</span><span class="tag">HTML/CSS</span>
+    <span class="tag">Bootstrap</span><span class="tag">Python</span><span class="tag">Machine Learning</span>
+    <span class="tag">AWS</span><span class="tag">DevOps</span><span class="tag">Git &amp; GitHub</span>
+  </div>
+</section>
+
+<section id="experience" class="wrap">
+  <h2>Experience</h2>
+  <div class="tl">
+    <div class="tl-item">
+      <div class="tl-date">Dec 2026 — Present</div>
+      <div class="tl-role">Recruitment Associate</div>
+      <p class="tl-org">MI Softech Inc · Full-time, On-site</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">May 2025 — Nov 2026</div>
+      <div class="tl-role">Full Stack Engineer</div>
+      <p class="tl-org">NSS Automotion · Hyderabad, India</p>
+      <p class="tl-desc">Full-stack development across the product's web stack.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">Jun 2024 — Jul 2024</div>
+      <div class="tl-role">Intern</div>
+      <p class="tl-org">Prodigy InfoTech · Remote</p>
+      <p class="tl-desc">AWS and DevOps tooling and workflows.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">May 2024 — Jun 2024</div>
+      <div class="tl-role">Intern</div>
+      <p class="tl-org">Oasis Infobyte</p>
+      <p class="tl-desc">Built a car insurance fraud detection model in Python, covering data gathering, model development, and evaluation against accuracy metrics.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">Jan 2024 — Jun 2024</div>
+      <div class="tl-role">Web Development Intern</div>
+      <p class="tl-org">Codesoft</p>
+      <p class="tl-desc">Built and deployed dynamic web pages with React.js and Node.js, connected to MongoDB via Express.js, with Git-based collaboration.</p>
+    </div>
+  </div>
+  <p class="loc" style="margin-top:20px;">Education: Manipal University Jaipur</p>
+</section>
+
+<section id="projects" class="wrap">
+  <h2>Projects</h2>
+  <div class="proj">
+    <h3>Car Insurance Fraud Detection</h3>
+    <div>
+      <p>ML model to flag fraudulent insurance claims from historical claim data, including data gathering, model development, and performance evaluation.</p>
+      <p class="stack">Python · scikit-learn-style ML workflow</p>
+    </div>
+  </div>
+  <div class="proj">
+    <h3>Dynamic Web Applications</h3>
+    <div>
+      <p>Full-stack web apps with a React front end, Node/Express back end, and MongoDB storage, built and deployed during a web development internship.</p>
+      <p class="stack">React.js · Node.js · Express.js · MongoDB</p>
+    </div>
+  </div>
+</section>
+
+<footer id="contact" class="wrap">
+  <h2 style="color:var(--ink);">Contact</h2>
+  <p>Reach out via <a href="https://www.linkedin.com/in/abhishek-varma-pericharla-303625309/" target="_blank" rel="noopener">LinkedIn</a>.</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+  var canvas = document.getElementById('heroCanvas');
+  if(!canvas || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var renderer = new THREE.WebGLRenderer({canvas:canvas, alpha:true, antialias:true});
+  var scene = new THREE.Scene();
+  var camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
+  camera.position.z = 4.5;
+
+  var geo = new THREE.IcosahedronGeometry(1.6, 1);
+  var mat = new THREE.MeshBasicMaterial({color:0x4fd1c5, wireframe:true, transparent:true, opacity:0.85});
+  var mesh = new THREE.Mesh(geo, mat);
+  scene.add(mesh);
+
+  var geo2 = new THREE.IcosahedronGeometry(2.05, 0);
+  var mat2 = new THREE.MeshBasicMaterial({color:0xe8a33d, wireframe:true, transparent:true, opacity:0.25});
+  var mesh2 = new THREE.Mesh(geo2, mat2);
+  scene.add(mesh2);
+
+  function resize(){
+    var s = canvas.clientWidth || 300;
+    renderer.setSize(s, s, false);
+    camera.aspect = 1;
+    camera.updateProjectionMatrix();
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  function animate(){
+    mesh.rotation.y += 0.004;
+    mesh.rotation.x += 0.002;
+    mesh2.rotation.y -= 0.0018;
+    mesh2.rotation.x -= 0.001;
+    renderer.render(scene, camera);
+    requestAnimationFrame(animate);
+  }
+  animate();
+})();
+</script>
+</body>
+</html>
